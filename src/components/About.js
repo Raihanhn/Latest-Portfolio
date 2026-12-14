@@ -33,12 +33,12 @@ const About = () => {
           >
             <h2 className="h2 text-accent">About me</h2>
             <h3 className="h3 mb-2">
-              I'm a Full Stack Developer with over 4 years of experience.
+              I'm a Full Stack Developer with over 5 years of experience.
             </h3>
             <p className="mb-6">
               I build SaaS platforms, e-commerce stores and secure admin systems
               with React, Next.js, Node.js and MongoDB / MySQL / PostgreSQL. I
-              have delivered 25+ live platforms for international clients,
+              have delivered 65+ live platforms for international clients,
               handling everything from architecture and APIs to UI, deployment
               and client communication.
             </p>
@@ -46,7 +46,7 @@ const About = () => {
             <div className="flex flex-wrap gap-x-6 gap-y-4 lg:gap-x-10 mb-12">
               <div>
                 <div className="text-[40px] font-tertiary text-gradient mb-2">
-                  {inView ? <CountUp start={0} end={4} duration={3} /> : null}+
+                  {inView ? <CountUp start={0} end={5} duration={3} /> : null}+
                 </div>
                 <div className="font-primary text-sm tracking-[2px]">
                   Years of <br />
@@ -56,7 +56,7 @@ const About = () => {
 
               <div>
                 <div className="text-[40px] font-tertiary text-gradient mb-2">
-                  {inView ? <CountUp start={0} end={25} duration={3} /> : null}+
+                  {inView ? <CountUp start={0} end={65} duration={3} /> : null}+
                 </div>
                 <div className="font-primary text-sm tracking-[2px]">
                   Live Platforms <br />
@@ -66,7 +66,7 @@ const About = () => {
 
               <div>
                 <div className="text-[40px] font-tertiary text-gradient mb-2">
-                  {inView ? <CountUp start={0} end={50} duration={3} /> : null}+
+                  {inView ? <CountUp start={0} end={87} duration={3} /> : null}+
                 </div>
                 <div className="font-primary text-sm tracking-[2px]">
                   International <br />
