@@ -33,7 +33,7 @@ const Skills = () => {
   const [activeTab, setActiveTab] = useState('All');
 
   return (
-    <section className='mt-[60px] section lg:mt-[40px] mb-10' id='skills'>
+    <section className='section' id='skills'>
       <div className="container mx-auto">
         <motion.div
           variants={fadeIn('up', 0.3)}
