@@ -4,32 +4,36 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { fadeIn } from '../variants';
 
-const categories = {
-  All: [
-    "HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js",
-    "Redux", "TailwindCSS", "Material UI", "Bootstrap", "DaisyUI", "SCSS",
-    "Shadcn UI", "Node.js", "Express.js", "MongoDB", "MySQL", "React Native",
-    "Firebase", "ReactBricks", "TinaCMS", "Hugo", "Markdown", "Three.js",
-    "VS Code", "Brackets", "Android Studio", "Xcode", "Git", "GitHub",
-    "Figma", "Adobe XD", "Sketch", "Canva", "Photoshop",
-    "Vercel", "Netlify", "cPanel", "Hostinger",
-  ],
+const base = {
   Frontend: [
-    "HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js",
-    "Redux", "TailwindCSS", "Material UI", "Bootstrap", "DaisyUI", "SCSS",
-    "Shadcn UI", "Three.js", "ReactBricks", "TinaCMS", "Hugo", "Markdown",
+    "HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Redux", "Zustand",
+    "TailwindCSS", "Material UI", "Bootstrap", "DaisyUI", "SCSS", "Shadcn UI",
+    "Framer Motion", "Three.js", "ReactBricks", "TinaCMS", "Hugo", "Markdown",
   ],
-  Backend: ["Node.js", "Express.js", "MongoDB", "MySQL", "Firebase"],
+  Backend: [
+    "Node.js", "Express.js", "Next.js API Routes", "REST APIs", "NextAuth", "JWT",
+    "MongoDB", "Mongoose", "MySQL", "PostgreSQL", "Prisma", "Firebase",
+  ],
+  Integrations: [
+    "Stripe", "Paddle", "PayPal", "Lemon Squeezy", "Cloudinary",
+    "Discord API", "Google OAuth", "Nodemailer", "reCAPTCHA",
+  ],
   Mobile: ["React Native", "Android Studio", "Xcode"],
   Design: ["Figma", "Adobe XD", "Sketch", "Canva", "Photoshop"],
-  Tools: ["VS Code", "Brackets", "Git", "GitHub", "Vercel", "Netlify", "cPanel", "Hostinger"],
+  Tools: [
+    "VS Code", "Brackets", "Git", "GitHub", "Docker", "Vercel", "Netlify", "cPanel",
+    "Hostinger", "Cursor AI", "ChatGPT", "Claude", "Gemini",
+  ],
 };
+
+// "All" is built automatically from the other tabs (no duplicates)
+const categories = { All: [...new Set(Object.values(base).flat())], ...base };
 
 const Skills = () => {
   const [activeTab, setActiveTab] = useState('All');
 
   return (
-    <section className='mt-[230px] sm-[50px] md-[50px] section lg:mt-[40px] mb-10' id='skills'>
+    <section className='mt-[60px] section lg:mt-[40px] mb-10' id='skills'>
       <div className="container mx-auto">
         <motion.div
           variants={fadeIn('up', 0.3)}
