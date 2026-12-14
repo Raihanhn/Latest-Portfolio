@@ -4,23 +4,34 @@ import React from "react";
 import { motion } from "framer-motion";
 import { fadeIn } from "../variants";
 
+// Auto duration for current job (never goes stale)
+const getDuration = (startYear, startMonth) => {
+  const now = new Date();
+  const total = (now.getFullYear() - startYear) * 12 + (now.getMonth() + 1 - startMonth) + 1;
+  const y = Math.floor(total / 12);
+  const m = total % 12;
+  return [y ? `${y} yr${y > 1 ? "s" : ""}` : "", m ? `${m} mo${m > 1 ? "s" : ""}` : ""]
+    .filter(Boolean)
+    .join(" ");
+};
+
 const jobs = [
   {
     id: "01",
-    title: "Full Stack Software Developer",
+    title: "Full Stack Developer",
     company: "PineForgeLabs",
     type: "Full-time",
-    period: "Dec 2025 – Present · 5 mos",
+    period: `Dec 2025 – Present · ${getDuration(2025, 12)}`,
     location: "Dhaka, Bangladesh · Remote",
     current: true,
     badgeColor: "from-[#ff56f6] to-[#b936ee]",
     borderColor: "border-[#ff56f6]/30",
     highlights: [
-      "Built full-scale SaaS products from concept to production",
-      "Developed with Next.js, React, Node.js, Three.js, MySQL & MongoDB",
-      "Handled international client requirements end-to-end",
-      "Created 3D interactive UI experiences using Three.js",
-      "Collaborated in agile workflows across complex multi-feature projects",
+      "Delivered 5+ production platforms end to end: Planovae, HGN Office, 64/4 Ateliers, IEC and more",
+      "Built SaaS with Paddle billing, 2FA, role-based access and encrypted file management",
+      "Architected a 165-API-route staff platform with Discord and Minecraft integrations",
+      "Created 3D interactive experiences with Three.js",
+      "Handled architecture, backend, UI, deployment and client communication",
     ],
   },
   {
@@ -28,22 +39,22 @@ const jobs = [
     title: "Full Stack Developer",
     company: "Weberspoint",
     type: "Contract",
-    period: "Nov 2025 – Apr 2026 · 6 mos",
+    period: "Nov 2025 – Dec 2026 · 1 yr 2 mos",
     location: "Dhaka, Bangladesh · Remote",
     current: false,
     badgeColor: "from-[#3bace2] to-[#ff56f6]",
     borderColor: "border-[#3bace2]/30",
     highlights: [
-      "Managed and closed deals with 50+ international clients",
+      "Communicated with and closed deals with 50+ international clients",
       "Built custom websites and web apps from scratch per client specs",
-      "Developed scalable solutions using Next.js, React, Node.js, MySQL, MongoDB",
-      "Maintained strong client relationships ensuring timely delivery",
-      "Handled multiple projects simultaneously in a fast-paced remote env",
+      "Delivered IEC (B2B export catalog) and AMC Dubai (visa consultancy website)",
+      "Used Next.js, React, Node.js, MySQL and MongoDB",
+      "Handled multiple projects at once in a fast-paced remote setup",
     ],
   },
   {
     id: "03",
-    title: "Full Stack Developer",
+    title: "Software Engineer",
     company: "Nexis365",
     type: "Full-time",
     period: "May 2023 – Nov 2025 · 2 yrs 7 mos",
@@ -52,11 +63,11 @@ const jobs = [
     badgeColor: "from-[#b936ee] to-[#3bace2]",
     borderColor: "border-[#b936ee]/30",
     highlights: [
-      "Built SaaS platforms using React, Node.js, Express & Tailwind CSS",
-      "Developed cross-platform mobile apps with React Native",
-      "Created 3D interactive experiences using Three.js",
-      "Gained hands-on Next.js experience for SSR/SEO-focused apps",
-      "Managed deployment on cPanel and other hosting environments",
+      "Built and scaled SaaS platforms with React, Node.js, Express, Tailwind CSS and MySQL",
+      "Developed SEO-friendly, server-rendered apps with Next.js",
+      "Created interactive 3D web experiences using Three.js",
+      "Designed and optimised RESTful APIs; deployed on cPanel and other hosts",
+      "Worked in agile teams delivering features on schedule",
     ],
   },
   {
@@ -64,17 +75,17 @@ const jobs = [
     title: "Front-End Developer",
     company: "Upwork",
     type: "Freelance",
-    period: "Jan 2022 – Dec 2023 · 2 yrs",
+    period: "Feb 2022 – Dec 2023 · 1 yr 11 mos",
     location: "Bangladesh · Remote",
     current: false,
     badgeColor: "from-[#3bace2] to-[#406aff]",
     borderColor: "border-[#406aff]/30",
     highlights: [
-      "Delivered 5+ projects with 5-star ratings and repeat hires",
-      "Built responsive UIs with React, Next.js, TypeScript & Tailwind CSS",
-      "Converted Figma/XD/PSD designs to pixel-perfect frontends",
-      "Implemented optimized UI/UX for fast load times & cross-device support",
-      "Earned consistent praise for professionalism and on-time delivery",
+      "Earned 5-star client ratings and repeat hires",
+      "Built responsive UIs with React, Next.js, TypeScript and Tailwind CSS",
+      "Converted Figma / XD / PSD designs into pixel-accurate frontends",
+      "Optimised for fast load times and cross-device support",
+      "Debugged, improved and deployed apps directly with clients",
     ],
   },
 ];
