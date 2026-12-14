@@ -18,34 +18,25 @@ const Banner = () => {
       <div className="container mx-auto">
         <div className=" flex flex-col gap-y-8 lg:flex-row lg:items-center lg:gap-x-12">
           <div className=" flex-1 text-center font-secondary lg:text-left ">
-            {/* <motion.h1 variants={fadeIn('up', 0.3)} initial='hidden' whileInView={'show'} viewport={{once:false, amount:0.7}} className=' text-[55px] font-bold leading-[0.8] lg:text-[10px]  ' >
-            MD <span>RAIHAN</span>
-          </motion.h1> */}
             <motion.div
               variants={fadeIn("up", 0.4)}
               initial="hidden"
               whileInView={"show"}
               viewport={{ once: false, amount: 0.7 }}
-              className="mb-6 text-[36px] lg:text-[40px] font-secondary font-semibold uppercase leading-[1]"
+              className="mb-6 text-[28px] sm:text-[36px] lg:text-[40px] font-secondary font-semibold uppercase leading-[1]"
             >
               <span className=" text-white mr-4  ">I am a</span>
               <TypeAnimation
                 sequence={[
-                  "Full Stack Engineer",
+                  "Full-Stack Developer",
                   2000,
-                  "Programmer",
+                  "Next.js Specialist",
                   2000,
-                  "Designer",
+                  "SaaS Product Builder",
                   2000,
-                  "App Developer",
+                  "React Native Developer",
                   2000,
-                  "Web Developer",
-                  2000,
-                  "Software Developer",
-                  2000,
-                  "Freelancer",
-                  2000,
-                  "Tech Enthusiast",
+                  "3D Web Developer",
                   2000,
                 ]}
                 speed={50}
@@ -54,6 +45,7 @@ const Banner = () => {
                 repeat={Infinity}
               />
             </motion.div>
+
             <motion.p
               variants={fadeIn("up", 0.5)}
               initial="hidden"
@@ -61,11 +53,12 @@ const Banner = () => {
               viewport={{ once: false, amount: 0.7 }}
               className=" mb-8 max-w-lg mx-auto lg:mx-0"
             >
-              ☁ I enjoy solving complex problems, learning new technologies, and
-              delivering digital solutions that make an impact. I believe in
-              writing clean, maintainable, and scalable code that balances
-              performance and design.
+              Full-stack developer with 4+ years of experience building SaaS
+              platforms, e-commerce stores and secure admin systems with
+              Next.js, React and Node.js. 25+ live platforms delivered for
+              international clients.
             </motion.p>
+
             <motion.div
               variants={fadeIn("up", 0.6)}
               initial="hidden"
@@ -77,10 +70,15 @@ const Banner = () => {
                 <button className="btn btn-lg ">Contact me</button>
               </Link>
 
-              <span  className=" text-gradient btn-link   ">
-                My Portfolio
-              </span>
+              <a
+                href="/Mohammad_Raihan_CV.pdf"
+                download
+                className="text-gradient btn-link"
+              >
+                Download CV
+              </a>
             </motion.div>
+
             <motion.div
               variants={fadeIn("up", 0.7)}
               initial="hidden"
@@ -112,13 +110,14 @@ const Banner = () => {
               </a>
             </motion.div>
           </div>
+
           <motion.div
             variants={fadeIn("down", 0.5)}
             initial="hidden"
             whileInView={"show"}
             className=" hidden lg:flex flex-1 max-w-[320px] lg:max-w-[420px] "
           >
-            <img src={Image} alt="" />
+            <img src={Image} alt="Mohammad Raihan" />
           </motion.div>
         </div>
       </div>
