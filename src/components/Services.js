@@ -44,8 +44,8 @@ const services = [
 
 const Services = () => {
   return (
-    <section className="section lg:mt-[180px]" id="services">
-      <div className="container mx-auto lg:mt-[250px] ">
+    <section className="section" id="services">
+      <div className="container mx-auto">
         <div className=" flex flex-col lg:flex-row  ">
           <motion.div
             variants={fadeIn("right", 0.3)}
