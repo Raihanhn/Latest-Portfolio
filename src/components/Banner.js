@@ -53,9 +53,9 @@ const Banner = () => {
               viewport={{ once: false, amount: 0.7 }}
               className=" mb-8 max-w-lg mx-auto lg:mx-0"
             >
-              Full-stack developer with 4+ years of experience building SaaS
+              Full-stack developer with 5 years of experience building SaaS
               platforms, e-commerce stores and secure admin systems with
-              Next.js, React and Node.js. 25+ live platforms delivered for
+              Next.js, React and Node.js. 65+ live platforms delivered for
               international clients.
             </motion.p>
 
