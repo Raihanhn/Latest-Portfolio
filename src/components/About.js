@@ -1,7 +1,7 @@
 // About.js
 
 import React from 'react';
-
+import { Link } from 'react-scroll';
 import CountUp from 'react-countup';
 import { useInView } from 'react-intersection-observer';
 import {motion} from 'framer-motion';
