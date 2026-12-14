@@ -114,8 +114,8 @@ const Work = () => {
   const extra = showAll ? projects.slice(3) : projects.slice(3, 6);
 
   return (
-    <section className="section lg:mt-[180px] lg:mb-[200px]" id="work">
-      <div className="container mx-auto lg:mt-[230px]">
+    <section className="section" id="work">
+      <div className="container mx-auto">
 
         {/* ── Original top layout: text left + big card right ── */}
         <div className="flex flex-col lg:flex-row gap-x-10">
