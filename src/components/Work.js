@@ -1,71 +1,117 @@
 // Work.js
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { fadeIn } from "../variants";
 
 import Img1 from "../assets/portfolio-img1.png";
 import Img2 from "../assets/portfolio-img2.png";
 import Img3 from "../assets/portfolio-img3.png";
+import planovaeImg from "../assets/projects/planovae.jpg";
+import hgnImg from "../assets/projects/hgn-office.jpg";
+import ateliersImg from "../assets/projects/ateliers.jpg";
+import iecImg from "../assets/projects/iec.jpg";
+import amcImg from "../assets/projects/amc-dubai.jpg";
+import pflImg from "../assets/projects/pineforgelabs.jpg";
 
 const projects = [
   {
-    id: 1,
-    image: Img1,
-    category: "Web Development",
-    title: "Subscription-Based News Platform",
+    id: 1, image: planovaeImg, category: "SaaS Platform", title: "Planovae — Event Planning SaaS",
     description: [
-      "Built with React.js and Tailwind CSS for a clean reader experience",
-      "Subscription flow with user auth and protected routes",
-      "Dynamic article feed with category filtering and search",
-      "Responsive design optimized for mobile and desktop",
-      "Integrated real-time news API for live content updates",
+      "Multi-tenant platform for events, clients, vendors, budgets and tasks",
+      "Paddle subscription billing with plan-based limits",
+      "Team invites with permission roles and a client share view",
+      "Next.js · TypeScript · MongoDB · Zustand",
+    ],
+    link: "https://planovae.pineforgelabs.com",
+  },
+  {
+    id: 2, image: hgnImg, category: "Web Application", title: "HGN Office — Staff Platform",
+    description: [
+      "165 API routes, 100+ pages: ranks, scheduling, tasks, contracts",
+      "TOTP 2FA, Google OAuth, rank-based permissions",
+      "Encrypted file manager and Discord bot control panel",
+      "Next.js · TypeScript · MongoDB · MySQL",
+    ],
+    link: "https://office.horizongate.network",
+  },
+  {
+    id: 3, image: ateliersImg, category: "E-Commerce", title: "64/4 Ateliers — Fashion Store",
+    description: [
+      "Fuzzy search, wishlist, coupons and Cash-on-Delivery checkout",
+      "Pathao courier API integration",
+      "17-module admin dashboard with role-based access",
+      "Next.js · MongoDB · Cloudinary · Docker",
+    ],
+    link: "https://64by4ateliers.com",
+  },
+  {
+    id: 4, image: iecImg, category: "B2B Platform", title: "IEC — Export Catalog",
+    description: [
+      "Enquiry-driven B2B catalog with 3-level categories",
+      "Bulk CSV product upload and drag-to-reorder admin CMS",
+      "reCAPTCHA-protected forms and email alerts",
+      "Next.js · MongoDB · Cloudinary",
+    ],
+    link: "https://iechamber.in",
+  },
+  {
+    id: 5, image: amcImg, category: "Business Website", title: "AMC Dubai — Consultancy Site",
+    description: [
+      "Corporate site for a Dubai visa and workforce consultancy",
+      "Animated hero, destination marquee and stat counters",
+      "B2B and B2C service sections with WhatsApp chat",
+      "Fully responsive, conversion-focused design",
+    ],
+    link: "https://amc-dubai.com",
+  },
+  {
+    id: 6, image: pflImg, category: "3D Website", title: "PineForgeLabs Website",
+    description: [
+      "Scroll-driven Three.js 3D storytelling site",
+      "Case studies, portfolio and contact flow",
+      "Secured admin CMS with 2FA and activity logs",
+      "Next.js · TypeScript · Three.js · MongoDB",
+    ],
+    link: "https://www.pineforgelabs.com",
+  },
+  {
+    id: 7, image: Img1, category: "Web Development", title: "Subscription News Platform",
+    description: [
+      "Dynamic articles with category browsing",
+      "NextAuth login and Lemon Squeezy premium paywall",
+      "Zustand global state, MongoDB database",
+      "Next.js · Tailwind CSS",
     ],
     link: "https://the-new-york-times-nine.vercel.app",
   },
   {
-    id: 2,
-    image: Img2,
-    category: "Web Development",
-    title: "E-Commerce Website",
+    id: 8, image: Img2, category: "Web Development", title: "Full-Stack E-Commerce",
     description: [
-      "Full-stack with React frontend and Node.js/Express backend",
-      "Cart system, product filtering and dynamic product pages",
-      "User auth with JWT and protected checkout flow",
-      "MongoDB database with full CRUD for products and orders",
-      "Deployed on Vercel with responsive Tailwind CSS UI",
+      "Product catalog with filters and dynamic product pages",
+      "Redux cart with persistent state",
+      "Stripe checkout (client and server)",
+      "Next.js · Node.js · MongoDB",
     ],
     link: "https://full-stack-ecommerce-eta.vercel.app",
   },
   {
-    id: 3,
-    image: Img3,
-    category: "UI/UX Design",
-    title: "Nike Store",
+    id: 9, image: Img3, category: "UI/UX Design", title: "Nike Store",
     description: [
       "Pixel-perfect Figma-to-React conversion",
       "Smooth scroll animations and hover interactions",
-      "Dynamic color and size selection for products",
+      "Dynamic color and size selection",
       "Fully responsive across all screen sizes",
-      "Pure frontend focused on visual impact and performance",
     ],
     link: "https://raihanhn.github.io/Nike-Store",
   },
-  // Add more projects here — they flow into 2-column rows below the top 3
-  // {
-  //   id: 4,
-  //   image: Img4,
-  //   category: "Web Development",
-  //   title: "Your Next Project",
-  //   description: ["Feature 1", "Feature 2", "Feature 3", "Feature 4", "Feature 5"],
-  //   link: "https://your-link.vercel.app",
-  // },
 ];
 
 const Work = () => {
-  const featured = projects[0];       // big hero card (right side)
-  const secondary = projects.slice(1, 3); // two cards below
-  const extra = projects.slice(3);    // any additional projects → 2-col grid
+  const [showAll, setShowAll] = useState(false);
+  const featured = projects[0];
+  const secondary = projects.slice(1, 3);
+  const extra = showAll ? projects.slice(3) : projects.slice(3, 6);
 
   return (
     <section className="section lg:mt-[180px] lg:mb-[200px]" id="work">
@@ -90,7 +136,15 @@ const Work = () => {
                 Here are some of my recent design and development projects —
                 from sleek landing pages to fully functional apps and websites.    
               </p>
-              <button className="btn btn-sm">View all projects</button>
+              <button
+                className="btn btn-sm"
+                onClick={() => {
+                  setShowAll(true);
+                  setTimeout(() => document.getElementById("work-grid")?.scrollIntoView({ behavior: "smooth" }), 100);
+                }}
+              >
+                View all projects
+              </button>
             </div>
 
             {/* First small card (bottom-left) */}
@@ -116,6 +170,7 @@ const Work = () => {
         {/* ── Extra projects → 2-column grid below ── */}
         {extra.length > 0 && (
           <motion.div
+            id="work-grid"
             variants={fadeIn("up", 0.3)}
             initial="hidden"
             whileInView="show"
@@ -128,64 +183,81 @@ const Work = () => {
           </motion.div>
         )}
 
+        {/* Show more / Show less button */}
+        {projects.length > 6 && (
+          <div className="flex justify-center mt-10">
+            <button className="btn btn-sm" onClick={() => setShowAll(!showAll)}>
+              {showAll ? "Show less" : "Show more"}
+            </button>
+          </div>
+        )}
+
       </div>
     </section>
   );
 };
 
 const ProjectCard = ({ project }) => {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="group relative overflow-hidden border-2 border-white/30 rounded-xl shadow-lg hover:shadow-accent/50 transition-all duration-500">
-
-      {/* Image */}
+    <div
+      onClick={() => setOpen((o) => !o)}
+      className="group relative overflow-hidden border-2 border-white/30 rounded-xl shadow-lg hover:shadow-accent/50 transition-all duration-500 cursor-pointer"
+    >
       <img
         src={project.image}
         alt={project.title}
-        className="group-hover:scale-110 transition-all duration-700 w-full h-full object-cover"
+        loading="lazy"
+        className="lg:group-hover:scale-110 transition-all duration-700 w-full h-full object-cover"
       />
 
-      {/* Default label — visible before hover, slides away on hover */}
-      <div className="absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-black/80 to-transparent z-30 translate-y-0 group-hover:translate-y-full transition-transform duration-500">
+      {/* Label */}
+      <div
+        className={`absolute bottom-0 left-0 w-full p-4 sm:p-5 bg-gradient-to-t from-black/80 to-transparent z-30 transition-transform duration-500 ${
+          open ? "translate-y-full" : "translate-y-0"
+        } lg:group-hover:translate-y-full`}
+      >
         <span className="text-gradient text-xs tracking-widest font-primary block mb-1">
           {project.category}
         </span>
-        <h3 className="text-white text-lg font-semibold">
+        <h3 className="text-white text-base sm:text-lg font-semibold leading-snug">
           {project.title}
         </h3>
       </div>
 
-      {/* Hover overlay — blur + full description */}
-      <div className="absolute inset-0 z-40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
-        {/* Blur backdrop */}
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm rounded-xl" />
-
-        {/* Content */}
+      {/* Details overlay */}
+      <div
+        className={`absolute inset-0 z-40 transition-opacity duration-500 flex flex-col justify-center p-4 sm:p-6 overflow-y-auto ${
+          open ? "opacity-100" : "opacity-0 pointer-events-none"
+        } lg:pointer-events-auto lg:group-hover:opacity-100`}
+      >
+        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
         <div className="relative z-10">
           <span className="text-gradient text-xs tracking-widest font-primary block mb-1">
             {project.category}
           </span>
-          <h3 className="text-white text-xl font-semibold mb-3">
+          <h3 className="text-white text-base sm:text-xl font-semibold mb-2 sm:mb-3 leading-snug">
             {project.title}
           </h3>
-
-          <ul className="mb-5 space-y-1">
+          <ul className="mb-3 sm:mb-5 space-y-1">
             {project.description.map((point, i) => (
-              <li key={i} className="flex items-start gap-2 text-white/85 text-sm leading-snug">
+              <li key={i} className="flex items-start gap-2 text-white/85 text-[12px] sm:text-sm leading-snug">
                 <span className="mt-[6px] w-[5px] h-[5px] rounded-full flex-shrink-0 bg-gradient-to-br from-[#ff56f6] to-[#3bace2]" />
                 {point}
               </li>
             ))}
           </ul>
-
           <button
             className="btn btn-sm"
-            onClick={() => window.open(project.link, "_blank")}
+            onClick={(e) => {
+              e.stopPropagation();
+              window.open(project.link, "_blank", "noopener,noreferrer");
+            }}
           >
             View Project
           </button>
         </div>
       </div>
-
     </div>
   );
 };
