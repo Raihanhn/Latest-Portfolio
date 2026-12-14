@@ -25,8 +25,8 @@ const Contact = () => {
   }, [state.succeeded]);
 
   return (
-    <section className="py-16 lg:section lg:mb-[180px] mt-[50px] " id="contact">
-      <div className="container mx-auto lg:mt-[220px]">
+    <section className="section" id="contact">
+      <div className="container mx-auto">
         {showThankYou ? (
           // ✅ Thank You Message
           <div className="text-center flex flex-col items-center justify-center min-h-[400px]">
@@ -39,7 +39,7 @@ const Contact = () => {
           </div>
         ) : (
           // ✅ Original Form
-          <div className="flex flex-col gap-y-10 lg:gap-y-0 lg:flex-row lg:mb-[200px]">
+          <div className="flex flex-col gap-y-10 lg:gap-y-0 lg:flex-row">
             {/* Left Side */}
             <motion.div
               variants={fadeIn('right', 0.3)}
