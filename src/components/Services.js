@@ -15,7 +15,7 @@ const services = [
   {
     name: "Full-Stack Development",
     description:
-      "Design and build end-to-end web applications with React, Next.js, Node.js, Express, and databases like MongoDB/MySQL. I create scalable, high-performance, and maintainable solutions for real-world problems.",
+      "Design and build end-to-end web applications with React, Next.js, Node.js and MongoDB / MySQL / PostgreSQL, including secure auth, payments (Stripe, Paddle) and admin dashboards. Scalable, high-performance and maintainable.",
     tagline: "Build Smarter",
     icon: <FaCode size={24} />,
   },
@@ -56,7 +56,7 @@ const Services = () => {
           >
             <h2 className=" h2 text-accent mb-6 ">What I Do.</h2>
             <h3 className=" h3 max-w-[455px] mb-16 ">
-              I'm a Full Stack Developer with over 3 years of experience.
+              I'm a Full Stack Developer with over 5 years of experience.
             </h3>
             <Link to="work" smooth={true} spy={true}>
               <button className="btn btn-sm ">See my work</button>{" "}
@@ -77,9 +77,9 @@ const Services = () => {
                 return (
                   <div
                     key={index}
-                    className=" border-b border-white/20 h-[146px] mb-[30px] flex  "
+                    className="border-b border-white/20 min-h-[146px] pb-4 mb-[30px] flex gap-x-4"
                   >
-                    <div className=" max-w-[476px] ">
+                    <div className="flex-1 min-w-0">
                       <h4 className=" text-[20px] tracking-wider font-primary font-semibold  ">
                         {" "}
                         {name}{" "}
@@ -89,14 +89,14 @@ const Services = () => {
                         {description}{" "}
                       </p>
                     </div>
-                    <div className=" flex flex-col flex-1 items-end ">
+                    <div className="flex flex-col items-end flex-shrink-0">
                       <span 
                         className="btn w-9 h-9 mb-[42px] flex justify-center items-center "
                       >
                         {" "}
                         {icon}{" "}
                       </span>
-                      <span className="text-gradient text-sm">
+                      <span className="text-gradient text-sm whitespace-nowrap">
                         {" "}
                         {tagline}{" "}
                       </span>
