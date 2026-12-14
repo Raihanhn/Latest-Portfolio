@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { fadeIn } from '../variants';
 import { useForm, ValidationError } from '@formspree/react';
+import { FaEnvelope, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
 
 const Contact = () => {
   const [state, handleSubmit] = useForm("myzbrnpn"); // ← your Formspree ID
@@ -38,7 +39,7 @@ const Contact = () => {
           </div>
         ) : (
           // ✅ Original Form
-          <div className="flex flex-col lg:flex-row lg:mb-[200px]">
+          <div className="flex flex-col gap-y-10 lg:gap-y-0 lg:flex-row lg:mb-[200px]">
             {/* Left Side */}
             <motion.div
               variants={fadeIn('right', 0.3)}
@@ -51,9 +52,33 @@ const Contact = () => {
                 <h4 className="text-xl uppercase text-accent font-medium mb-2 tracking-wide">
                   Get in touch
                 </h4>
-                <h2 className="text-[45px] lg:text-[90px] leading-none mb-12">
+                <h2 className="text-[45px] lg:text-[90px] leading-none mb-8">
                   Let's work <br /> together!
                 </h2>
+
+                {/* Direct contact links */}
+                <div className="flex flex-col gap-y-3 text-base lg:text-lg mb-8">
+                  <a
+                    href="mailto:raihanhn20@gmail.com"
+                    className="flex items-center gap-3 hover:text-accent transition"
+                  >
+                    <FaEnvelope /> raihanhn20@gmail.com
+                  </a>
+                  <a
+                    href="tel:+8801950651600"
+                    className="flex items-center gap-3 hover:text-accent transition"
+                  >
+                    <FaPhoneAlt /> +880 1950 651600
+                  </a>
+                  <a
+                    href="https://wa.me/8801950651600"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 hover:text-accent transition"
+                  >
+                    <FaWhatsapp /> WhatsApp
+                  </a>
+                </div>
               </div>
             </motion.div>
 
