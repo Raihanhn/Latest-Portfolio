@@ -71,7 +71,7 @@ const About = () => {
                 <div className="font-primary text-sm tracking-[2px]">
                   International <br />
                   Clients
-                </div>
+                </div>  
               </div>
             </div>
 
